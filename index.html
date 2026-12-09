@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ARHIBU ገበያ — በቀላሉ ይግዙ።">
+  <title>ARHIBU ገበያ | Online Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-mark">A</span><span>ARHIBU <small>ገበያ</small></span></a>
+  <nav class="desktop-nav">
+    <a href="#home" data-am="መነሻ" data-en="Home">መነሻ</a>
+    <a href="#categories" data-am="ምድቦች" data-en="Categories">ምድቦች</a>
+    <a href="#products" data-am="ምርቶች" data-en="Products">ምርቶች</a>
+    <a href="#about" data-am="ስለ እኛ" data-en="About">ስለ እኛ</a>
+  </nav>
+  <div class="header-actions">
+    <button id="languageBtn" class="language-btn" aria-label="Change language">EN</button>
+    <button id="cartOpen" class="cart-btn" aria-label="Open cart">🛒 <span data-am="ቅርጫት" data-en="Cart">ቅርጫት</span> <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow" data-am="ወደ ARHIBU ገበያ እንኳን በደህና መጡ" data-en="WELCOME TO ARHIBU MARKET">ወደ ARHIBU ገበያ እንኳን በደህና መጡ</div>
+    <h1 data-am="የሚፈልጉትን።<br>በአንድ ቦታ።" data-en="Everything you need.<br>All in one place.">የሚፈልጉትን።<br>በአንድ ቦታ።</h1>
+    <p data-am="ለዕለት ተዕለት ፍላጎትዎ የተለያዩ ምርቶችን በቀላሉ ያግኙ።" data-en="Discover a wide range of products for your everyday needs.">ለዕለት ተዕለት ፍላጎትዎ የተለያዩ ምርቶችን በቀላሉ ያግኙ።</p>
+    <a href="#products" class="primary-btn" data-am="አሁን ይግዙ ↗" data-en="Shop now ↗">አሁን ይግዙ ↗</a>
+  </div>
+  <div class="hero-art" aria-label="Shopping illustration">
+    <div class="sun"></div><div class="bag"><span>ARHIBU</span></div>
+    <div class="floating f1">✦</div><div class="floating f2">✧</div>
+    <div class="hero-caption"><strong>GOOD CHOICE.</strong><small>SMART SHOPPING.</small></div>
+  </div>
+</section>
+
+<section id="categories" class="section">
+  <div class="section-heading"><div><div class="eyebrow" data-am="ያስሱ" data-en="EXPLORE">ያስሱ</div><h2 data-am="የምርት ምድቦች" data-en="Shop by category">የምርት ምድቦች</h2></div></div>
+  <div class="category-grid" id="categoryGrid">
+    <button class="category-card" data-category="Electronics"><span>🎧</span><b data-am="ኤሌክትሮኒክስ" data-en="Electronics">ኤሌክትሮኒክስ</b></button>
+    <button class="category-card" data-category="Clothing"><span>👕</span><b data-am="ልብስ" data-en="Clothing">ልብስ</b></button>
+    <button class="category-card" data-category="Home"><span>🏠</span><b data-am="የቤት ዕቃዎች" data-en="Home & Living">የቤት ዕቃዎች</b></button>
+    <button class="category-card" data-category="Beauty"><span>✨</span><b data-am="ውበት" data-en="Beauty">ውበት</b></button>
+    <button class="category-card" data-category="Other"><span>🎁</span><b data-am="ሌሎች" data-en="More">ሌሎች</b></button>
+  </div>
+</section>
+
+<section id="products" class="section products-section">
+  <p id="storeStatus" class="form-note" role="status">Database እየተገናኘ ነው...</p>
+  <div class="section-heading"><div><div class="eyebrow" data-am="የእኛ ምርጫ" data-en="OUR SELECTION">የእኛ ምርጫ</div><h2 data-am="ተወዳጅ ምርቶች" data-en="Featured products">ተወዳጅ ምርቶች</h2></div>
+    <div class="product-tools"><input id="searchInput" type="search" placeholder="ምርት ፈልግ..." data-placeholder-am="ምርት ፈልግ..." data-placeholder-en="Search products..."><select id="sortSelect" aria-label="Sort products"><option value="default">ቅደም ተከተል / Default</option><option value="low">ዋጋ: ከዝቅተኛ / Price: low</option><option value="high">ዋጋ: ከፍተኛ / Price: high</option></select></div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section id="about" class="trust-strip">
+  <div><span>✦</span><strong data-am="ቀላል ግዢ" data-en="Easy shopping">ቀላል ግዢ</strong><small data-am="በቀላሉ ይፈልጉና ይዘዙ" data-en="Browse and order with ease">በቀላሉ ይፈልጉና ይዘዙ</small></div>
+  <div><span>♡</span><strong data-am="የደንበኛ እርካታ" data-en="Customer care">የደንበኛ እርካታ</strong><small data-am="ደንበኛ ቅድሚያችን ነው" data-en="Customers come first">ደንበኛ ቅድሚያችን ነው</small></div>
+  <div><span>⌂</span><strong data-am="ምርጫ በአንድ ቦታ" data-en="More in one place">ምርጫ በአንድ ቦታ</strong><small data-am="የተለያዩ ምድቦች" data-en="Multiple categories">የተለያዩ ምድቦች</small></div>
+</section>
+</main>
+
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>ARHIBU <small>ገበያ</small></span></a><p data-am="© 2026 ARHIBU ገበያ። መብቱ የተጠበቀ ነው።" data-en="© 2026 ARHIBU Market. All rights reserved.">© 2026 ARHIBU ገበያ። መብቱ የተጠበቀ ነው።</p></footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h2 data-am="የግዢ ቅርጫት" data-en="Your cart">የግዢ ቅርጫት</h2><button id="cartClose" class="icon-btn">✕</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-bottom"><div class="total-line"><span data-am="ጠቅላላ" data-en="Total">ጠቅላላ</span><strong id="cartTotal">0 ብር</strong></div><button id="checkoutBtn" class="primary-btn full" data-am="ትዕዛዝ ይመልከቱ" data-en="Review order">ትዕዛዝ ይመልከቱ</button><small data-am="ይህ የሙከራ ትዕዛዝ ነው፤ እስካሁን ከንግድ ስርዓት ጋር አልተገናኘም።" data-en="Demo checkout only; not connected to a live store yet.">ይህ የሙከራ ትዕዛዝ ነው፤ እስካሁን ከንግድ ስርዓት ጋር አልተገናኘም።</small></div>
+</aside>
+
+<div class="modal-backdrop" id="checkoutModal">
+  <form class="checkout-modal" id="checkoutForm">
+    <button type="button" class="modal-close" id="checkoutClose">✕</button>
+    <div class="eyebrow" data-am="የትዕዛዝ መረጃ" data-en="ORDER DETAILS">የትዕዛዝ መረጃ</div>
+    <h2 data-am="የመላኪያ መረጃዎን ያስገቡ" data-en="Enter your delivery details">የመላኪያ መረጃዎን ያስገቡ</h2>
+    <label><span data-am="ሙሉ ስም" data-en="Full name">ሙሉ ስም</span><input id="customerName" required></label>
+    <label><span data-am="ስልክ ቁጥር" data-en="Phone number">ስልክ ቁጥር</span><input id="customerPhone" type="tel" required placeholder="09..."></label>
+    <label><span data-am="አድራሻ / ከተማ" data-en="Address / City">አድራሻ / ከተማ</span><input id="customerAddress" required></label>
+    <label><span data-am="ተጨማሪ መረጃ (አማራጭ)" data-en="Note (optional)">ተጨማሪ መረጃ (አማራጭ)</span><textarea id="customerNote" rows="2"></textarea></label>
+    <button class="primary-btn full" type="submit" data-am="የትዕዛዝ ፋይል አውርድ" data-en="Download order file">የትዕዛዝ ፋይል አውርድ</button>
+    <p class="form-note" data-am="የሙከራ ስሪት፦ የትዕዛዝ መቀበያ ገና አልተከፈተም።" data-en="Demo version: live order submission is not enabled yet.">የሙከራ ስሪት፦ የትዕዛዝ መቀበያ ገና አልተከፈተም።</p>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
