@@ -42,7 +42,56 @@ async function loadLiveProducts(){
 $('languageBtn').onclick=()=>setLanguage(lang==='am'?'en':'am');$('searchInput').addEventListener('input',renderProducts);$('sortSelect').addEventListener('change',renderProducts);
 document.querySelectorAll('.category-card').forEach(btn=>btn.addEventListener('click',()=>{activeCategory=activeCategory===btn.dataset.category?'':btn.dataset.category;document.querySelectorAll('.category-card').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));$('searchInput').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth'});}));
 $('cartOpen').onclick=openCart;$('cartClose').onclick=closeCart;$('drawerBackdrop').onclick=closeCart;$('checkoutBtn').onclick=()=>{closeCart();$('checkoutModal').classList.add('show');};$('checkoutClose').onclick=()=>$('checkoutModal').classList.remove('show');$('checkoutModal').addEventListener('click',e=>{if(e.target===$('checkoutModal'))$('checkoutModal').classList.remove('show');});
-$('checkoutForm').onsubmit=async e=>{e.preventDefault();if(!supabase||!usingLiveProducts){alert(lang==='am'?'ይህ የሙከራ ስሪት ነው። እውነተኛ ትዕዛዝ አይላክም።':'Demo mode only. No live order was sent.');return;}
+$('checkoutForm').onsubmit=async e=>{
+$('checkoutForm').onsubmit = e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const fields = [...form.querySelectorAll('input, textarea, select')]
+    .filter(el => el.value.trim())
+    .map(el => {
+      const label = el.labels?.[0]?.textContent?.trim()
+        || el.placeholder
+        || el.name
+        || el.id
+        || 'Details';
+      return `${label}: ${el.value.trim()}`;
+    });
+
+  const items = products.filter(p => cart[p.id]);
+
+  if (!items.length) {
+    alert('Please add products to your cart.');
+    return;
+  }
+
+  const total = items.reduce(
+    (sum, p) => sum + Number(p.price) * cart[p.id], 0
+  );
+
+  const orderMessage = [
+    '🛍️ ARHIBU ገበያ - NEW ORDER',
+    '',
+    '👤 CUSTOMER DETAILS',
+    ...fields,
+    '',
+    '📦 ORDER ITEMS',
+    ...items.map(p =>
+      `${p.name_am || p.name} × ${cart[p.id]} = ${Number(p.price) * cart[p.id]} ETB`
+    ),
+    '',
+    `💰 TOTAL: ${total} ETB`,
+    '',
+    'Thank you for shopping with ARHIBU!'
+  ].join('\n');
+
+  const whatsappURL =
+    'https://wa.me/251983474897?text=' +
+    encodeURIComponent(orderMessage);
+
+  window.open(whatsappURL, '_blank');
+};
+}
  // Do not enable real customer orders until server-side price/stock validation and abuse protection are deployed.
  alert(lang==='am'?'የምርት ማሳያ ተገናኝቷል። የትዕዛዝ መቀበያ ግን እስካሁን በደህንነት አልተጠናቀቀም።':'Product display is connected. Secure order processing is not ready yet.');
 };
