@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171614"><title>ARHIBU Admin</title>
+<style>
+:root{--ink:#171614;--gold:#c6a15b;--cream:#f6f3ec;--line:#e7e0d2;--muted:#77736a;--white:#fff;--red:#a83c32;--green:#26734d}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px Arial,"Noto Sans Ethiopic",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--ink);color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.08em}.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:.15em;margin-top:5px}.wrap{max-width:1050px;margin:25px auto;padding:0 15px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:17px;box-shadow:0 5px 20px #30240b0a}.login{max-width:430px;margin:45px auto}.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1,h2{margin:0 0 15px}h1{font-size:22px}h2{font-size:18px}.muted{color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0;font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--ink);color:#fff;font-weight:700}.btn.gold{background:var(--gold);color:#211a0d}.btn.light{background:#f1eee7;color:var(--ink);border:1px solid var(--line)}.btn.red{background:var(--red)}.btn:disabled{opacity:.5}.notice{padding:12px;border-radius:8px;background:#f8f1df;color:#6c531f;margin:12px 0;font-size:13px}.error{background:#fbe9e7;color:#8c2d25}.success{background:#e8f4ec;color:#205c3b}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fbf9f4;border:1px solid var(--line);padding:15px;border-radius:10px}.stat strong{display:block;font-size:24px;margin-top:7px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}td img{width:46px;height:46px;object-fit:cover;border-radius:7px}.actions{display:flex;gap:7px}.actions .btn{padding:8px 10px;font-size:12px}.empty{text-align:center;padding:25px;color:var(--muted)}#status{white-space:pre-wrap;font-size:13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:160px;padding:10px;border:1px solid var(--line);border-radius:8px}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.wrap{margin:15px auto}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">ARHIBU ገበያ<small>ADMIN CONTROL CENTER</small></div><button id="logout" class="btn light hidden">ውጣ / Sign out</button></header>
+<main class="wrap">
+<section id="loginPanel" class="panel login"><h1>Admin Login</h1><p class="muted">የARHIBU ገበያ አስተዳዳሪ መግቢያ</p>
+<label class="field">Email<input id="email" type="email" autocomplete="username" required></label>
+<label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label>
+<button id="loginBtn" class="btn" style="width:100%">ግባ / Sign in</button><div id="loginMsg" class="notice hidden"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="hrow"><div><h1>ዋና ገጽ / Overview</h1><div class="muted">የምርት መቆጣጠሪያ</div></div><button id="reload" class="btn light">Refresh</button></div><div class="stats" style="margin-top:16px"><div class="stat">ጠቅላላ ምርቶች<strong id="countProducts">0</strong></div><div class="stat">በክምችት ያሉ<strong id="countStock">0</strong></div><div class="stat">የተጠቃሚ መለያ<strong style="font-size:14px" id="adminEmail">-</strong></div></div></div>
+<div class="panel"><div class="hrow"><div><h2 id="formTitle">አዲስ ምርት ጨምር</h2><div class="muted">የምርት መረጃዎች በSupabase ይቀመጣሉ።</div></div><button id="cancelEdit" class="btn light hidden">Cancel edit</button></div>
+<form id="productForm"><input id="editId" type="hidden"><div class="formgrid">
+<label class="field">Product name (English)<input id="name" required maxlength="120"></label>
+<label class="field">የምርት ስም (አማርኛ)<input id="name_am" maxlength="120"></label>
+<label class="field">Category<input id="category" required maxlength="60" placeholder="electronics, fashion, home..."></label>
+<label class="field">Price (ETB)<input id="price" type="number" min="0" step="0.01" required></label>
+<label class="field">Stock<input id="stock" type="number" min="0" step="1" value="0" required></label>
+<label class="field">Image URL<input id="image_url" type="url" placeholder="https://..."></label>
+<label class="field full">Description (English)<textarea id="description" rows="2"></textarea></label>
+<label class="field full">መግለጫ (አማርኛ)<textarea id="description_am" rows="2"></textarea></label>
+</div><button id="saveProduct" class="btn">ምርት አስቀምጥ</button></form><div id="formMsg" class="notice hidden"></div></div>
+<div class="panel"><div class="hrow"><h2>ምርቶች / Products</h2></div><div class="toolbar"><input id="search" placeholder="ምርት ፈልግ / Search products"></div><div class="tablewrap"><table><thead><tr><th>Photo</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
+<div id="status" class="notice hidden"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Public browser key only. Never place a service_role/secret key in this file.
+const SUPABASE_URL='https://tlerrnejqvgljqohjewk.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zn9MPGzfaH19hChr64cEyA_6vbY69ux';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let products=[];
+const $=id=>document.getElementById(id);
+function message(el,msg,type=''){el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return Number(n||0).toLocaleString('en-US')+' ብር'}
+async function checkAdmin(user){const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('ይህ መለያ Admin ፈቃድ የለውም። admin_users ውስጥ የተመዘገበውን መለያ ይጠቀሙ።')}
+async function showApp(user){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');$('adminEmail').textContent=user.email||'Admin';await loadProducts()}
+async function login(){const email=$('email').value.trim(),password=$('password').value;$('loginBtn').disabled=true;$('loginMsg').classList.add('hidden');try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkAdmin(data.user);await showApp(data.user)}catch(e){await db.auth.signOut();message($('loginMsg'),e.message||'Login failed','error')}finally{$('loginBtn').disabled=false}}
+async function loadProducts(){ $('productRows').innerHTML='<tr><td colspan="6">Loading...</td></tr>';try{const {data,error}=await db.from('products').select('id,name,name_am,category,price,stock,description,description_am,image_url').order('id',{ascending:false});if(error)throw error;products=data||[];renderProducts();$('countProducts').textContent=products.length;$('countStock').textContent=products.filter(p=>Number(p.stock)>0).length;$('status').classList.add('hidden')}catch(e){$('productRows').innerHTML='<tr><td colspan="6">Could not load products.</td></tr>';message($('status'),'የምርት መረጃ ማንበብ አልተቻለም: '+e.message,'error')}}
+function renderProducts(){const q=$('search').value.toLowerCase();const list=products.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.name_am||'').toLowerCase().includes(q));$('productRows').innerHTML=list.length?list.map(p=>`<tr><td>${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:'—'}</td><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.name_am||'')}</span></td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${Number(p.stock||0)}</td><td><div class="actions"><button class="btn light" onclick="editProduct('${String(p.id).replace(/'/g,'')}')">Edit</button><button class="btn red" onclick="deleteProduct('${String(p.id).replace(/'/g,'')}')">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">ምርት አልተገኘም።</td></tr>'}
+function editProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;$('editId').value=p.id;$('name').value=p.name||'';$('name_am').value=p.name_am||'';$('category').value=p.category||'';$('price').value=p.price??'';$('stock').value=p.stock??0;$('image_url').value=p.image_url||'';$('description').value=p.description||'';$('description_am').value=p.description_am||'';$('formTitle').textContent='ምርት አስተካክል';$('saveProduct').textContent='ለውጡን አስቀምጥ';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function resetForm(){$('productForm').reset();$('editId').value='';$('stock').value=0;$('formTitle').textContent='አዲስ ምርት ጨምር';$('saveProduct').textContent='ምርት አስቀምጥ';$('cancelEdit').classList.add('hidden');$('formMsg').classList.add('hidden')}
+async function saveProduct(e){e.preventDefault();$('saveProduct').disabled=true;const id=$('editId').value;const row={name:$('name').value.trim(),name_am:$('name_am').value.trim()||null,category:$('category').value.trim(),price:Number($('price').value),stock:Number($('stock').value),image_url:$('image_url').value.trim()||null,description:$('description').value.trim()||null,description_am:$('description_am').value.trim()||null};try{let result=id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row);if(result.error)throw result.error;message($('formMsg'),id?'ምርቱ ተስተካክሏል።':'ምርቱ ተጨምሯል።','success');resetForm();await loadProducts()}catch(err){message($('formMsg'),'ማስቀመጥ አልተቻለም: '+err.message,'error')}finally{$('saveProduct').disabled=false}}
+async function deleteProduct(id){if(!confirm('ይህን ምርት ማጥፋት ይፈልጋሉ?'))return;try{const {error}=await db.from('products').delete().eq('id',id);if(error)throw error;await loadProducts()}catch(e){message($('status'),'ማጥፋት አልተቻለም: '+e.message,'error')}}
+$('loginBtn').addEventListener('click',login);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('productForm').addEventListener('submit',saveProduct);$('cancelEdit').addEventListener('click',resetForm);$('reload').addEventListener('click',loadProducts);$('search').addEventListener('input',renderProducts);$('logout').addEventListener('click',async()=>{await db.auth.signOut();$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');$('loginPanel').classList.remove('hidden');resetForm()});
+db.auth.getSession().then(async({data})=>{if(data.session){try{await checkAdmin(data.session.user);await showApp(data.session.user)}catch(e){await db.auth.signOut();message($('loginMsg'),e.message,'error')}}});
+</script>
+</body></html>
